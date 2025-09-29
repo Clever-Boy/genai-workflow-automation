@@ -1,0 +1,173 @@
+{
+  "workflows": [
+    {
+      "name": "order_processing",
+      "description": "Complete order processing workflow from customer data to notification",
+      "steps": [
+        {
+          "name": "fetch_customer_data",
+          "function": "fetch_customer_data",
+          "dependencies": [],
+          "description": "Fetch customer information from database",
+          "retry_count": 3,
+          "timeout": 30,
+          "required": true
+        },
+        {
+          "name": "validate_customer",
+          "function": "validate_customer",
+          "dependencies": ["fetch_customer_data"],
+          "description": "Validate customer account and determine tier",
+          "retry_count": 2,
+          "timeout": 15,
+          "required": true
+        },
+        {
+          "name": "process_order",
+          "function": "process_order",
+          "dependencies": ["fetch_customer_data", "validate_customer"],
+          "description": "Process the customer order",
+          "retry_count": 3,
+          "timeout": 60,
+          "required": true
+        },
+        {
+          "name": "send_notification",
+          "function": "send_notification",
+          "dependencies": ["process_order"],
+          "description": "Send order confirmation notification",
+          "retry_count": 2,
+          "timeout": 20,
+          "required": true
+        },
+        {
+          "name": "update_inventory",
+          "function": "update_inventory",
+          "dependencies": ["process_order"],
+          "description": "Update inventory levels",
+          "retry_count": 2,
+          "timeout": 30,
+          "required": false
+        }
+      ],
+      "initial_data": {
+        "customer_id": "12345",
+        "order_items": ["item1", "item2"],
+        "order_value": 150.00
+      }
+    },
+    {
+      "name": "user_onboarding",
+      "description": "New user onboarding workflow",
+      "steps": [
+        {
+          "name": "create_user_account",
+          "function": "create_user_account",
+          "dependencies": [],
+          "description": "Create new user account",
+          "retry_count": 3,
+          "timeout": 45,
+          "required": true
+        },
+        {
+          "name": "send_welcome_email",
+          "function": "send_welcome_email",
+          "dependencies": ["create_user_account"],
+          "description": "Send welcome email to new user",
+          "retry_count": 2,
+          "timeout": 20,
+          "required": true
+        },
+        {
+          "name": "setup_user_preferences",
+          "function": "setup_user_preferences",
+          "dependencies": ["create_user_account"],
+          "description": "Set up default user preferences",
+          "retry_count": 2,
+          "timeout": 15,
+          "required": true
+        },
+        {
+          "name": "assign_onboarding_tasks",
+          "function": "assign_onboarding_tasks",
+          "dependencies": ["create_user_account", "setup_user_preferences"],
+          "description": "Assign initial onboarding tasks",
+          "retry_count": 2,
+          "timeout": 25,
+          "required": true
+        },
+        {
+          "name": "schedule_follow_up",
+          "function": "schedule_follow_up",
+          "dependencies": ["send_welcome_email", "assign_onboarding_tasks"],
+          "description": "Schedule follow-up communication",
+          "retry_count": 1,
+          "timeout": 10,
+          "required": false
+        }
+      ],
+      "initial_data": {
+        "email": "user@example.com",
+        "name": "John Doe",
+        "company": "Example Corp"
+      }
+    },
+    {
+      "name": "data_processing",
+      "description": "ETL data processing workflow",
+      "steps": [
+        {
+          "name": "extract_data",
+          "function": "extract_data",
+          "dependencies": [],
+          "description": "Extract data from source systems",
+          "retry_count": 3,
+          "timeout": 300,
+          "required": true
+        },
+        {
+          "name": "validate_data",
+          "function": "validate_data",
+          "dependencies": ["extract_data"],
+          "description": "Validate extracted data quality",
+          "retry_count": 2,
+          "timeout": 120,
+          "required": true
+        },
+        {
+          "name": "transform_data",
+          "function": "transform_data",
+          "dependencies": ["validate_data"],
+          "description": "Transform data according to business rules",
+          "retry_count": 3,
+          "timeout": 180,
+          "required": true
+        },
+        {
+          "name": "load_data",
+          "function": "load_data",
+          "dependencies": ["transform_data"],
+          "description": "Load transformed data to target system",
+          "retry_count": 3,
+          "timeout": 240,
+          "required": true
+        },
+        {
+          "name": "generate_report",
+          "function": "generate_report",
+          "dependencies": ["load_data"],
+          "description": "Generate processing report",
+          "retry_count": 1,
+          "timeout": 60,
+          "required": false
+        }
+      ],
+      "initial_data": {
+        "source_system": "CRM",
+        "target_system": "Data Warehouse",
+        "processing_date": "2024-01-15"
+      }
+    }
+  ]
+}
+

@@ -1,0 +1,32 @@
+# Requirements for All Generative AI Enterprise Workflow Automation Examples
+# Complete dependency list for all code examples
+
+# Core AI/ML dependencies
+openai>=1.0.0
+pandas>=1.5.0
+numpy>=1.21.0
+
+# Async and HTTP dependencies
+asyncio-mqtt>=0.13.0
+aiohttp>=3.8.0
+aiofiles>=23.0.0
+
+# Data processing and validation
+python-dateutil>=2.8.0
+
+# Logging and utilities
+python-dotenv>=1.0.0
+structlog>=22.0.0
+
+# Optional: Enhanced features
+# pytesseract>=0.3.10  # OCR capabilities for invoice processing
+# Pillow>=9.0.0        # Image processing
+# pdfplumber>=0.7.0   # PDF text extraction
+# scikit-learn>=1.1.0 # ML models for classification
+# nltk>=3.7           # Natural language processing
+# textblob>=0.17.0    # Text analysis
+# celery>=5.2.0       # Distributed task queue
+# redis>=4.3.0        # Caching and message broker
+# sqlalchemy>=1.4.0   # Database ORM
+# alembic>=1.8.0      # Database migrations
+

@@ -1,0 +1,19 @@
+# Requirements for Customer Service Automation
+# Ticket Classification and Response Generation
+
+# Core AI/ML dependencies
+openai>=1.0.0
+pandas>=1.5.0
+
+# Data processing and validation
+numpy>=1.21.0
+python-dateutil>=2.8.0
+
+# Logging and utilities
+python-dotenv>=1.0.0
+
+# Optional: For enhanced customer service features
+# scikit-learn>=1.1.0  # ML models for classification
+# nltk>=3.7            # Natural language processing
+# textblob>=0.17.0     # Text analysis
+

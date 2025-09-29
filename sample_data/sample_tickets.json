@@ -1,0 +1,75 @@
+{
+  "tickets": [
+    {
+      "id": "TICKET-001",
+      "text": "Hi, I'm having trouble logging into my account. I keep getting an error message saying 'Invalid credentials' even though I'm sure my password is correct. This is urgent as I need to access my account for an important meeting today.",
+      "customer_tier": "premium",
+      "expected_category": "technical",
+      "expected_priority": "urgent"
+    },
+    {
+      "id": "TICKET-002",
+      "text": "I'd like to request a new feature for the mobile app. Can you add dark mode support? It would be really helpful for users who prefer dark themes.",
+      "customer_tier": "standard",
+      "expected_category": "feature_request",
+      "expected_priority": "low"
+    },
+    {
+      "id": "TICKET-003",
+      "text": "There's an error in my billing statement. I was charged twice for the same service this month. Please review my account and provide a refund for the duplicate charge.",
+      "customer_tier": "enterprise",
+      "expected_category": "billing",
+      "expected_priority": "high"
+    },
+    {
+      "id": "TICKET-004",
+      "text": "I'm not sure how to export my data from the platform. Could you please provide step-by-step instructions for exporting my reports?",
+      "customer_tier": "standard",
+      "expected_category": "general",
+      "expected_priority": "medium"
+    },
+    {
+      "id": "TICKET-005",
+      "text": "The application is crashing every time I try to upload a file larger than 10MB. This is preventing me from completing my work. I need this fixed immediately.",
+      "customer_tier": "premium",
+      "expected_category": "technical",
+      "expected_priority": "urgent"
+    },
+    {
+      "id": "TICKET-006",
+      "text": "I would like to upgrade my subscription to the enterprise plan. Can you help me with the process and explain the additional features?",
+      "customer_tier": "standard",
+      "expected_category": "billing",
+      "expected_priority": "medium"
+    },
+    {
+      "id": "TICKET-007",
+      "text": "Could you add integration with Slack? It would be great to receive notifications directly in our team's Slack channel.",
+      "customer_tier": "enterprise",
+      "expected_category": "feature_request",
+      "expected_priority": "medium"
+    },
+    {
+      "id": "TICKET-008",
+      "text": "I'm experiencing slow performance when loading the dashboard. It takes over 30 seconds to load, which is affecting my productivity.",
+      "customer_tier": "premium",
+      "expected_category": "technical",
+      "expected_priority": "high"
+    },
+    {
+      "id": "TICKET-009",
+      "text": "I have a question about the data retention policy. How long do you keep user data after account cancellation?",
+      "customer_tier": "standard",
+      "expected_category": "general",
+      "expected_priority": "low"
+    },
+    {
+      "id": "TICKET-010",
+      "text": "My payment method was declined, but I have sufficient funds. The error message says 'Payment failed' but doesn't provide any details. This is blocking my access to the service.",
+      "customer_tier": "enterprise",
+      "expected_category": "billing",
+      "expected_priority": "urgent"
+    }
+  ]
+}
+

@@ -1,0 +1,23 @@
+# Requirements for Workflow Orchestrator
+# Complex Business Process Management
+
+# Core async dependencies
+asyncio-mqtt>=0.13.0
+aiohttp>=3.8.0
+aiofiles>=23.0.0
+
+# Data processing and validation
+pandas>=1.5.0
+numpy>=1.21.0
+python-dateutil>=2.8.0
+
+# Logging and utilities
+python-dotenv>=1.0.0
+structlog>=22.0.0
+
+# Optional: For enhanced workflow features
+# celery>=5.2.0        # Distributed task queue
+# redis>=4.3.0         # Caching and message broker
+# sqlalchemy>=1.4.0    # Database ORM
+# alembic>=1.8.0       # Database migrations
+
